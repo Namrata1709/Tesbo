@@ -18,4 +18,9 @@ export class LoginPage extends BasePage {
     await this.loginButton.click();
     await this.page.waitForURL(/dashboard/);
   }
+
+  async isRedirectedToDashboard(): Promise<boolean> {
+    const currentUrl = await this.page.url();
+    return currentUrl.includes('/dashboard/index');
+  }
 }

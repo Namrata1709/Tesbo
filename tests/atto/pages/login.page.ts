@@ -18,4 +18,12 @@ export class LoginPage extends BasePage {
     await this.loginButton.click();
     await this.page.waitForURL(/dashboard/);
   }
+
+  async open() {
+    await this.page.goto(this.path);
+  }
+
+  async currentUrl() {
+    return this.page.url();
+  }
 }

@@ -23,7 +23,20 @@ export class LoginPage extends BasePage {
     await this.page.goto(this.path);
   }
 
-  async getCurrentUrl(): Promise<string> {
-    return await this.page.url();
+  async enterUsername(username: string) {
+    await this.page.getByPlaceholder('Username').fill(username);
+  }
+
+  async enterPassword(password: string) {
+    await this.page.getByPlaceholder('Password').fill(password);
+  }
+
+  async submitLogin() {
+    await this.page.getByRole('button', { name: 'Login' }).click();
+  }
+
+  async dashboardIsVisible(): Promise<boolean> {
+    const dashboardElement = this.page.locator('aside.oxd-sidepanel > nav.oxd-navbar-nav > div.oxd-sidepanel-body:nth-of-type(2) > ul.oxd-main-menu > li.oxd-main-menu-item-wrapper:nth-of-type(8)');
+    return dashboardElement.isVisible();
   }
 }

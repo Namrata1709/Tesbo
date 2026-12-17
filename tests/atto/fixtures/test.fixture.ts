@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test';
-import { LoginPage } from '../pages/login.page';
-import { EmploymentStatusPage } from '../pages/employment-status.page';
+import { LoginPage } from "../pages/login.page";
+import { EmploymentStatusPage } from "../pages/employment-status.page";
 
 /**
  * The single entry point every spec imports. Register page objects here as you create them, so

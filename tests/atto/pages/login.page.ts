@@ -18,4 +18,12 @@ export class LoginPage extends BasePage {
     await this.loginButton.click();
     await this.page.waitForURL(/dashboard/);
   }
+
+  private readonly usernameField = this.page.getByPlaceholder('Username');
+
+  private readonly passwordField = this.page.getByPlaceholder('Password');
+
+  async open() {
+    await this.page.goto('https://opensource-demo.orangehrmlive.com' + this.path);
+  }
 }
